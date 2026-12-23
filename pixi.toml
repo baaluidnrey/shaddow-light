@@ -1,0 +1,14 @@
+[workspace]
+authors = ["Aline Baudry <baudry@isir.upmc.fr>"]
+channels = ['conda-forge']
+name = "shaddow-light"
+platforms = ['linux-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = ">=3.15.3,<3.16"
+pillow = ">=13.0.0,<14"
+numpy = ">=2.5.5,<3"
+matplotlib = ">=3.11.2,<4"
