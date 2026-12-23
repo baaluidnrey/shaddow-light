@@ -3,10 +3,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # --- parameters ---
-file = "handball.jpeg"
-projection_diameter = 1.25  # [m]
+file = "handball-2.jpeg"
+projection_diameter = 1.0   # [m]
 projector_diameter = 0.085  # [m]
-center = [0.66, 0.70]       # [m]
+center = [0.56, 0.50]       # [m]
 h_min = 0.030               # [m]
 h_max = 0.080               # [m]
 h_light = 0.055             # [m]
@@ -35,7 +35,7 @@ for i in range(width):
             x.append(i*ratio - center[0])
             y.append((height - j)*ratio - center[1])
 
-ax.scatter(x, y, zs=0., marker='.', color = 'k')
+ax.scatter(x, y, zs=0., marker='.', color = 'k', label='input')
 
 # projection cylinder
 theta = np.linspace(start=0., stop=2*np.pi, num=50, endpoint=True)
@@ -73,6 +73,16 @@ for coord in zip(x, y):
     projected_coords.append(projected_coord)
     # ax.scatter(xs=(projector_diameter/2)*np.cos(theta), ys=(projector_diameter/2)*np.sin(theta), zs=h, color = 'k')
 
+# re-project on the wall to check the result
+resulting_wall_projection_x = []
+resulting_wall_projection_y = []
+for theta, h in projected_coords:
+    rho = (h*h_light) / (h_light-h)
+    resulting_wall_projection_x.append(rho*np.cos(theta))
+    resulting_wall_projection_y.append(rho*np.sin(theta))
+ax.scatter(xs=resulting_wall_projection_x, ys=resulting_wall_projection_y, zs=0., marker='.', color='g', label='output')
+ax.legend()
+
 
 # --- generate the mask to be printed (exported as a pdf file) ---
 
@@ -92,7 +102,7 @@ for theta, h in projected_coords:
     ax_cyl.plot(theta*(projector_diameter/2), h, '.k')
 
 fig.savefig(
-    "cylindrical_mask.pdf",
+    f'{file}.pdf',
     format="pdf"
 )
 
